@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://friends-only-feed.pages.dev/sitemap.xml

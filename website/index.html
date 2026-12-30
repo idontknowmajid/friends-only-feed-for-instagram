@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends-Only Feed for Instagram: no Reels, no suggested posts</title>
+<meta name="description" content="A free script for Safari on iPhone that leaves Instagram with just the people you follow. No Reels tab, suggested posts, ads in the feed or app prompts. Unofficial.">
+<link rel="canonical" href="https://friends-only-feed.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Friends-Only Feed for Instagram">
+<meta property="og:description" content="Instagram in Safari with just the people you follow. No Reels tab, suggested posts or feed ads. Free and unofficial.">
+<meta property="og:url" content="https://friends-only-feed.pages.dev/">
+<meta property="og:image" content="https://friends-only-feed.pages.dev/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><span>Friends-Only Feed for Instagram</span><a href="https://github.com/idontknowmajid/friends-only-feed-for-instagram">GitHub</a></header>
+<main>
+  <section class="intro">
+    <div>
+      <h1>Instagram, but only the people you follow</h1>
+      <p class="lead">A free script for Safari on iPhone. It takes out the Reels tab, suggested posts, feed ads and the “Use the app” nagging. Stories, messages and search stay.</p>
+      <p class="actions"><a class="button" href="#install">Install it</a> <a href="https://github.com/idontknowmajid/friends-only-feed-for-instagram">Read the code</a></p>
+    </div>
+    <div class="demo">
+      <button class="switch" id="switch" type="button" role="switch" aria-checked="true"><span class="track"><span></span></span><span id="label">Script is on</span></button>
+      <div class="phone"><iframe id="feed" src="/demo" title="Demo feed with made-up accounts"></iframe></div>
+      <span class="note">The real script on a made-up feed. Switch it off and scroll.</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>What changes</h2>
+    <div><table>
+      <tr><td>Home feed</td><td>Posts from accounts you follow. Suggested posts, ads and strangers’ posts that friends reposted are hidden.</td></tr>
+      <tr><td>Reels tab</td><td>Gone, and the other buttons close the gap.</td></tr>
+      <tr><td>A reel from a friend</td><td>Plays on its own page. There is nothing to swipe to next.</td></tr>
+      <tr><td>Search</td><td>Find people as usual, without the grid of suggested posts.</td></tr>
+      <tr><td>“Use the app”</td><td>Buttons, banners and pop-ups are removed.</td></tr>
+    </table></div>
+  </section>
+
+  <section class="block">
+    <h2>On an iPhone</h2>
+    <div class="shots">
+      <figure><img src="iphone-before.png" width="704" height="1526" loading="lazy" alt="Demo feed in Safari without the script: a suggested post, a Use the app banner and a Reels button"><figcaption>Without the script</figcaption></figure>
+      <figure><img src="iphone-after.png" width="704" height="1526" loading="lazy" alt="The same demo feed with the script: the first post is from a friend, and the banner and Reels button are gone"><figcaption>With it. Same demo feed, made-up accounts.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block" id="install">
+    <h2>Install on iPhone</h2>
+    <div>
+      <ol>
+        <li>Get <a href="https://apps.apple.com/us/app/userscripts/id1463298887">Userscripts</a>, a free app by another developer, and open it once.</li>
+        <li>In Settings, open <strong>Apps → Safari → Extensions → Userscripts</strong>. Turn it on and allow it for instagram.com and friends-only-feed.pages.dev.</li>
+        <li>In Safari, <a href="/friends-only-feed.user.js">open the script</a>. Tap the button beside the address bar, choose Userscripts, and tap the install prompt.</li>
+        <li>Open instagram.com in Safari and sign in. If the Reels button is gone, it’s working.</li>
+      </ol>
+      <p>For an icon on your Home Screen, use Share → Add to Home Screen and turn off “Open as Web App”, so it opens in Safari where the script runs.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Good to know</h2>
+    <div><ul>
+      <li>It works on Instagram’s website, not in the Instagram app. iPhone apps can’t be changed this way.</li>
+      <li>Instagram has to be set to English, because the script recognises labels such as “Suggested for you”.</li>
+      <li>It learns who you follow as you scroll, so at first it may also hide a few reposts of people you do follow.</li>
+      <li>Ads between stories are not blocked.</li>
+      <li>It only hides things on your screen and sends nothing anywhere. The list of accounts it learns stays in your browser.</li>
+      <li>Instagram changes its site often, so something may slip through until the script is updated. <a href="https://github.com/idontknowmajid/friends-only-feed-for-instagram/issues">Report it here</a>.</li>
+    </ul></div>
+  </section>
+
+  <section class="block">
+    <h2>Built by Mohd Majid</h2>
+    <div>
+      <p>I build small, useful tools and websites like this one. If an app you use every day has something you wish you could fix, tell me about it.</p>
+      <p class="actions"><a class="button" href="mailto:majid96964@gmail.com?subject=Project%20enquiry">Email me</a> <a href="https://github.com/idontknowmajid">See my other projects</a></p>
+      <p class="note">majid96964@gmail.com</p>
+    </div>
+  </section>
+</main>
+<footer>Independent and unofficial. Not made by, affiliated with or endorsed by Instagram or Meta. Instagram is a trademark of its owner.</footer>
+<script src="app.js"></script>
+</body>
+</html>
