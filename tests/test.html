@@ -1,0 +1,29 @@
+<!doctype html><title>tests</title><pre id="out">running</pre><script>
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const vis=(d,id)=>{const e=d.getElementById(id);return e.offsetHeight>1&&d.defaultView.getComputedStyle(e).visibility!=='hidden'};
+const R=[];const t=(n,g,w)=>{const ok=JSON.stringify(g)===JSON.stringify(w);R.push((ok?'pass ':'FAIL ')+n+(ok?'':' got '+JSON.stringify(g)))};
+const go=async(p,fn)=>{const f=document.createElement('iframe');f.style.cssText='width:400px;height:600px';f.src=p;document.body.append(f);await wait(1100);const r=fn?await fn(f,f.contentDocument):0;const path=f.contentWindow.location.pathname;f.remove();sessionStorage.clear();return [path,r]};
+(async()=>{try{
+localStorage.clear();
+await go('/',async(f,d)=>{
+  for(const [id,w] of Object.entries({tray:true,friend:true,friendreel:true,sugg:false,ad:false,follow:false,repost:false,repostfriend:true,captiontrap:true,usertrap:true,carousel:false,navexp:true,loader:true}))t(id,vis(d,id),w);
+  t('learned follows',JSON.parse(localStorage.getItem('fo-follows')).sort(),['ad','amy','bob','cat']);
+  t('reels slot gone',d.getElementById('slotnavreels').getClientRects().length,0);
+  const x=['navhome','navexp','navdm'].map(i=>d.getElementById(i).getBoundingClientRect().left);t('nav evenly spaced',Math.abs(x[1]-x[0]-x[2]+x[1])<2,true);
+  const l=d.querySelector('#friend a'),s=d.createElement('span');s.textContent='Follow';l.after(s);await wait(50);
+  t('unfollowed author hidden',vis(d,'friend'),false);s.remove();await wait(50);t('author back',vis(d,'friend'),true);
+  for(let i=0;i<13;i++)d.getElementById('feed').append(d.getElementById('sugg').cloneNode(true));await wait(50);t('loader stops',d.getElementById('loader').getClientRects().length,0);
+});
+await go('/',(f,d)=>{t('banner gone',d.getElementById('banner').getClientRects().length,0);t('top button gone',d.getElementById('topbtn').getClientRects().length,0);t('logo kept',vis(d,'logo'),true)});
+t('popup closed',(await go('/popup',(f,d)=>[!!d.getElementById('layer'),d.body.dataset.closed,f.contentWindow.getComputedStyle(d.body).overflow]))[1],[false,'1','visible']);
+t('stuck popup hidden, page scrolls',(await go('/stuck',(f,d)=>[d.getElementById('layer').getClientRects().length,f.contentWindow.getComputedStyle(d.body).overflow]))[1],[0,'auto']);
+t('share sheet and messages kept',(await go('/safe',(f,d)=>[vis(d,'sheet'),vis(d,'dm')]))[1],[true,true]);
+t('/reels/',(await go('/reels/'))[0],'/');t('/reels/C',(await go('/reels/CCC/'))[0],'/p/CCC/');t('/reel/C',(await go('/reel/CCC/'))[0],'/p/CCC/');t('/amy/reels/',(await go('/amy/reels/'))[0],'/amy/reels/');
+t('click reel',(await go('/direct/t/1/',async(f,d)=>{d.getElementById('r').click();await wait(800)}))[0],'/p/BBB/');
+t('single post',(await go('/p/CCC/',(f,d)=>[vis(d,'single'),d.getElementById('more').offsetHeight]))[1],[true,0]);
+t('explore',(await go('/explore/',(f,d)=>['g1','g2','person'].map(i=>vis(d,i))))[1],[false,false,true]);
+t('search expands',(await go('/explore/search/',async(f,d)=>{const i=d.querySelector('input');i.value='z';i.dispatchEvent(new Event('input',{bubbles:true}));await wait(700);return d.getElementById('res').offsetHeight>300}))[1],true);
+t('swipe',await go('/direct/',async(f,d)=>{const w=f.contentWindow;w.sessionStorage.setItem('fo-single-DDD',String(Date.now()));w.history.pushState({},'','/reels/DDD/');await wait(700);const e=new w.WheelEvent('wheel',{cancelable:true,bubbles:true});d.body.dispatchEvent(e);w.history.pushState({},'','/reels/EEE/');await wait(1200);return e.defaultPrevented}),['/p/DDD/',true]);
+}catch(e){R.push('FAIL crashed '+e)}
+out.textContent=R.join('\n')+'\nDONE'})();
+</script>
