@@ -20,6 +20,8 @@ t('stuck popup hidden, page scrolls',(await go('/stuck',(f,d)=>[d.getElementById
 t('share sheet and messages kept',(await go('/safe',(f,d)=>[vis(d,'sheet'),vis(d,'dm')]))[1],[true,true]);
 t('/reels/',(await go('/reels/'))[0],'/');t('/reels/C',(await go('/reels/CCC/'))[0],'/p/CCC/');t('/reel/C',(await go('/reel/CCC/'))[0],'/p/CCC/');t('/amy/reels/',(await go('/amy/reels/'))[0],'/amy/reels/');
 t('click reel',(await go('/direct/t/1/',async(f,d)=>{d.getElementById('r').click();await wait(800)}))[0],'/p/BBB/');
+t('/reels/audio/',(await go('/reels/audio/123/'))[0],'/');
+t('click audio',(await go('/direct/t/1/',async(f,d)=>{d.getElementById('au').click();await wait(800)}))[0],'/direct/t/1/');
 t('single post',(await go('/p/CCC/',(f,d)=>[vis(d,'single'),d.getElementById('more').offsetHeight]))[1],[true,0]);
 t('explore',(await go('/explore/',(f,d)=>['g1','g2','person'].map(i=>vis(d,i))))[1],[false,false,true]);
 t('search expands',(await go('/explore/search/',async(f,d)=>{const i=d.querySelector('input');i.value='z';i.dispatchEvent(new Event('input',{bubbles:true}));await wait(700);return d.getElementById('res').offsetHeight>300}))[1],true);

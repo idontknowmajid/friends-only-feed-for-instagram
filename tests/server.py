@@ -31,7 +31,7 @@ class H(http.server.BaseHTTPRequestHandler):
         if p == "/script.js": body, t = JS.read_bytes(), "text/javascript"
         elif p == "/test": body, t = (pathlib.Path(__file__).parent / "test.html").read_bytes(), "text/html"
         else:
-            m = HOME if p == "/" else EXPLORE if p.startswith("/explore") else ("<main>"+post("single","amy")+"<div id='more'><div><span>More posts from <a href='/amy/'>amy</a></span></div><a href='/p/Q/'>q</a></div></main>") if p.startswith("/p/") else f"<main><h1>{p}</h1><a id='r' href='/reel/BBB/'>reel</a></main>"
+            m = HOME if p == "/" else EXPLORE if p.startswith("/explore") else ("<main>"+post("single","amy")+"<div id='more'><div><span>More posts from <a href='/amy/'>amy</a></span></div><a href='/p/Q/'>q</a></div></main>") if p.startswith("/p/") else f"<main><h1>{p}</h1><a id='r' href='/reel/BBB/'>reel</a><a id='au' href='/reels/audio/123/'>audio</a></main>"
             m += {"/popup": POPUP, "/stuck": STUCK, "/safe": SAFE}.get(p, BANNER if p == "/" else "")
             body, t = f'<!doctype html><html><head><script src="/script.js"></script></head><body>{NAV}{m}</body></html>'.encode(), "text/html"
         self.send_response(200); self.send_header("Content-Type", t); self.send_header("Cache-Control","no-store"); self.end_headers(); self.wfile.write(body)
