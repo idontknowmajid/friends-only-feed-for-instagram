@@ -2,7 +2,7 @@
 // @name         Friends-Only Feed for Instagram
 // @namespace    https://github.com/idontknowmajid
 // @description  Instagram in Safari without Reels browsing, suggested posts, ads or app prompts. Unofficial.
-// @version      0.5.0
+// @version      0.5.1
 // @homepageURL  https://friends-only-feed.pages.dev/
 // @downloadURL  https://friends-only-feed.pages.dev/friends-only-feed.user.js
 // @updateURL    https://friends-only-feed.pages.dev/friends-only-feed.user.js
@@ -65,11 +65,13 @@
     }`;
   root.appendChild(style);
 
-  const reelCode = (path) => (path.match(/^\/(?:[^/]+\/)?reels?\/([\w-]+)\/?$/) || [])[1];
+  // "Use this audio" pages are an endless grid of strangers' reels.
+  const isAudio = (path) => /^\/reels?\/audio\b/.test(path);
+  const reelCode = (path) => isAudio(path) ? undefined : (path.match(/^\/(?:[^/]+\/)?reels?\/([\w-]+)\/?$/) || [])[1];
 
   const routeOf = (path) => {
     if (path === '/') return 'home';
-    if (/^\/reels\/?$/.test(path)) return 'reels';
+    if (/^\/reels\/?$/.test(path) || isAudio(path)) return 'reels';
     if (/^\/explore\/?$|^\/explore\/(search|tags)\b/.test(path)) return 'explore';
     if (reelCode(path)) return 'reel';
     if (/^\/(?:[^/]+\/)?p\/[\w-]+/.test(path)) return 'post';
@@ -117,10 +119,10 @@
     const link = e.target.closest && e.target.closest('a[href]');
     if (!link || link.origin !== location.origin) return;
     const code = reelCode(link.pathname);
-    if (!code) return;
+    if (!code && !isAudio(link.pathname)) return;
     e.preventDefault();
     e.stopImmediatePropagation();
-    location.assign('/p/' + code + '/');
+    if (code) location.assign('/p/' + code + '/');
   }, true);
 
   const lockSwipe = (e) => {
